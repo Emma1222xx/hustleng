@@ -1,6 +1,6 @@
 {
   "name": "hustleng",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "private": true,
   "description": "Nigeria-first micro-work marketplace",
   "type": "module",
@@ -9,7 +9,7 @@
   },
   "scripts": {
     "start": "node server.mjs",
-    "check": "node --check server.mjs && node --check db.mjs && node --check netlify/functions/marketplace.mjs && node --check public/app.js && node --check test-machine.mjs && node --check test-lab.mjs",
+    "check": "node --check server.mjs && node --check db.mjs && node --check netlify/functions/marketplace.mjs && node --check public/app.js && node --check test-machine.mjs && node --check test-lab.mjs && node --check form-security.mjs",
     "test": "node --test"
   },
   "dependencies": {

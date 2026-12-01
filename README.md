@@ -1,4 +1,4 @@
-# HustleNG v1.2.0 — Netlify beta
+# HustleNG v1.2.1 — Netlify beta
 
 Small Tasks. Real Money. Nigeria-first micro-work marketplace. Registration and beta platform commission are free. This is a controlled pilot, not a bank or guaranteed-income service.
 
@@ -42,3 +42,7 @@ Official docs: https://docs.netlify.com/build/functions/configuration/ and https
 ## Private test lab (V1.2)
 
 Sign in as an existing administrator and visit `/admin/test-lab`. The sandbox simulates one employer, one worker, one administrator and one sample reward. Try creation, simulated funding, claiming, proof submission, approval or rejection, appeals and simulated payout. Reset to try alternative paths. The database migration creates only an isolated `admin_test_lab` table; each admin owns one saved simulation. No production tasks, balances, payouts or payment-provider calls are created. All write requests require admin authentication, CSRF and a current revision. The state machine tests do not validate production marketplace endpoints or live database integration. Keep existing Netlify variables and Neon database; no new account or configuration is needed. After successful deployment, test that guests and ordinary accounts cannot access the lab.
+
+### V1.2.1 form recovery
+
+Private HTML and redirects explicitly disable browser and CDN caching. Stale or invalid test-lab form submissions are rejected without modifying state and redirect administrators to a fresh form. Restored mobile pages are refreshed via GET. CSRF checks, role checks, rate limits and revision checks remain enforced. Ordinary users cannot enter the lab. If recovery repeats, inspect Functions logs for `Form token rejected: missing`, `duplicate`, `invalid`, or `mismatch`; never share actual session cookies or tokens.
